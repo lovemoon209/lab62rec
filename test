@@ -1,0 +1,79 @@
+#include <iostream>
+#include <iomanip>
+#include <ctime>
+using namespace std;
+
+void Create(int* a, const int size, const int Low, const int High)
+{
+    for (int i = 0; i < size; i++)
+        a[i] = Low + rand() % (High - Low + 1);
+}
+
+void Print(int* a, const int size)
+{
+    for (int i = 0; i < size; i++)
+        cout << "a[" << setw(2) << i << "] = " << setw(4) << a[i] << endl;
+}
+
+int sum(int* a, const int size)
+{
+    int S = 0;
+    for (int i = 0; i < size; i++)
+        S += a[i];
+    return S;
+}
+
+void RunTest(int* a, int size, int expectedSum, int testNumber)
+{
+    int actualSum = sum(a, size);
+    cout << "test " << testNumber   << endl;
+    Print(a, size);
+    cout << "Очікувана сума: " << expectedSum << endl;
+    cout << "Обчислена сума: " << actualSum << endl;
+
+    if (actualSum == expectedSum)
+        cout << "Тест пройдено\n";
+    else
+        cout << "Тест провалено\n";
+}
+
+int main()
+{
+    srand((unsigned)time(NULL));
+
+{
+        const int n = 5;
+        int a1[n];
+        Create(a1, n, -20, 20);
+        Print(a1, n);
+        int expectedSum;
+        cout << "Введіть очікувану суму для тесту 1: ";
+        cin >> expectedSum;
+        RunTest(a1, n, expectedSum, 2);
+    }
+
+    {
+        const int n = 4;
+        int a2[n];
+        Create(a2, n, -20, 20);
+        Print(a2, n);
+        int expectedSum;
+        cout << "Введіть очікувану суму для тесту 2: ";
+        cin >> expectedSum;
+        RunTest(a2, n, expectedSum, 2);
+        
+    }
+
+    {
+        const int n = 8;
+        int a3[n];
+        Create(a3, n, -15, 15);
+        Print(a3, n);
+        int expectedSum;
+        cout << "Введіть очікувану суму для тесту 3: ";
+        cin >> expectedSum;
+        RunTest(a3, n, expectedSum, 3);
+    }
+    return 0;
+}
+
